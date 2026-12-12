@@ -11,7 +11,7 @@ expected value. Historical build results below retain their original scope.
 
 The published release passed critical Ruff, full-package mypy and the complete
 coverage-gated suite on **Python 3.10–3.14** in
-[GitHub Actions run 39138313029](https://github.com/8kgchymjf6-lgtm/stockstui-enhanced/actions/runs/39138313029).
+[GitHub Actions run 39138313029](https://github.com/mlundev/stockstui-enhanced/actions/runs/39138313029).
 Each job ran 924 tests with two expected live skips. The local Linux/Python 3.14
 measurement was **922 passed, 2 skipped, 92.31% combined statement/branch coverage**.
 Release provenance, artifact integrity and installed-package checks are recorded

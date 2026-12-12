@@ -2,10 +2,10 @@
 
 ## Version 1.0.5
 
-Published **2026-12-01** as [v1.0.5-enhanced](https://github.com/8kgchymjf6-lgtm/stockstui-enhanced/releases/tag/v1.0.5-enhanced).
+Published **2026-12-01** as [v1.0.5-enhanced](https://github.com/mlundev/stockstui-enhanced/releases/tag/v1.0.5-enhanced).
 The tagged source commit is `cce9c09e846ad076e92f75b0d1bb3ae9222ae182`.
 
-- [Release-commit CI](https://github.com/8kgchymjf6-lgtm/stockstui-enhanced/actions/runs/46640262186)
+- [Release-commit CI](https://github.com/mlundev/stockstui-enhanced/actions/runs/46640262186)
   passed on Linux with Python 3.10–3.14. The pinned Linux/Python 3.14 job
   reported 936 tests, including two skipped opt-in live tests, and 92.28%
   combined statement and branch coverage. The dependency audit passed.
@@ -13,7 +13,7 @@ The tagged source commit is `cce9c09e846ad076e92f75b0d1bb3ae9222ae182`.
   wheel in an isolated environment and verified `--version`, `--help`, and
   `--man`. The tagged source suite reported 936 tests, including two skipped
   live tests, and 92.23% coverage.
-- On 2026-12-02, a separate [Windows Server 2025 / Ubuntu WSL2 smoke test](https://github.com/8kgchymjf6-lgtm/stockstui-enhanced/actions/runs/46850245216)
+- On 2026-12-02, a separate [Windows Server 2025 / Ubuntu WSL2 smoke test](https://github.com/mlundev/stockstui-enhanced/actions/runs/46850245216)
   verified the published wheel's SHA-256 checksum, installed it in an isolated
   Python 3.14 environment, ran `pip check`, and verified that `--version`,
   `--help`, and `--man` worked. This check covers the wheel installation and
@@ -31,7 +31,7 @@ Validated and published: **2026-10-18**.
 
 ### Release identity
 
-- [Published release and assets](https://github.com/8kgchymjf6-lgtm/stockstui-enhanced/releases/tag/v1.0.4-enhanced):
+- [Published release and assets](https://github.com/mlundev/stockstui-enhanced/releases/tag/v1.0.4-enhanced):
   **stocksTUI Enhanced v1.0.4**, package version **1.0.4**.
 - Annotated tag: `v1.0.4-enhanced`.
 - Tagged source commit: `1c86bf021753f28a221d1bc054b9c168239030ce`.
@@ -58,7 +58,7 @@ measurement includes all test modules across four isolated processes.
 Full-package mypy checked **49 source files**. Critical Ruff
 (`E9,F63,F7,F82`), shell syntax, Git whitespace and dependency checks passed.
 
-[GitHub Actions run 39138313029](https://github.com/8kgchymjf6-lgtm/stockstui-enhanced/actions/runs/39138313029)
+[GitHub Actions run 39138313029](https://github.com/mlundev/stockstui-enhanced/actions/runs/39138313029)
 passed on the tagged commit for **Python 3.10, 3.11, 3.12, 3.13 and 3.14** on
 Linux. Every job ran the complete **924-test suite** with the two expected live
 skips and enforced coverage, mypy and critical Ruff checks. The first candidate
@@ -106,4 +106,4 @@ percentage guarantee of reliability. Mutation testing is not claimed.
 Reproduction commands are in [TESTING.md](TESTING.md). Installation, backup and
 release procedures are in [MAINTENANCE.md](MAINTENANCE.md). The original 1.0.0
 validation record remains available in the
-[historical validation document](https://github.com/8kgchymjf6-lgtm/stockstui-enhanced/blob/8f1dbe87d9c1e94b0f0d6054c45e5743d0409a9e/docs/VALIDATION.md).
+[historical validation document](https://github.com/mlundev/stockstui-enhanced/blob/8f1dbe87d9c1e94b0f0d6054c45e5743d0409a9e/docs/VALIDATION.md).

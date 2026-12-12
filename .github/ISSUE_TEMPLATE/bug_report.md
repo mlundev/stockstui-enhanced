@@ -20,4 +20,4 @@ title: ""
 - OS and terminal:
 
 Review screenshots and logs for credentials and personal information before posting.
-Report vulnerabilities through [private security reporting](https://github.com/8kgchymjf6-lgtm/stockstui-enhanced/security/advisories/new).
+Report vulnerabilities through [private security reporting](https://github.com/mlundev/stockstui-enhanced/security/advisories/new).

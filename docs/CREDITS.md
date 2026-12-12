@@ -9,7 +9,7 @@ attribution and project history are preserved.
 
 ## Enhanced edition
 
-The [enhanced fork](https://github.com/8kgchymjf6-lgtm/stockstui-enhanced) maintains
+The [enhanced fork](https://github.com/mlundev/stockstui-enhanced) maintains
 sorting and formatting improvements, usability fixes, configuration and data
 integrity safeguards, refresh recovery, regression tests and documentation.
 These changes are maintained separately from the upstream project. See the

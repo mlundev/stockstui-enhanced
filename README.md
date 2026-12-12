@@ -19,7 +19,7 @@
 
 [Release notes](docs/CHANGELOG-ENHANCED.md#v105-enhanced) ·
 [Testing](docs/TESTING.md) ·
-[Download v1.0.5](https://github.com/8kgchymjf6-lgtm/stockstui-enhanced/releases/tag/v1.0.5-enhanced)
+[Download v1.0.5](https://github.com/mlundev/stockstui-enhanced/releases/tag/v1.0.5-enhanced)
 
 This release improves UK quote currency handling, FRED observation periods and
 annualized units, market cache integrity, and installation on macOS and Linux.
@@ -118,14 +118,14 @@ not found.
 ### 2. Install stocksTUI:
 
 ```bash
-pipx install "git+https://github.com/8kgchymjf6-lgtm/stockstui-enhanced.git@v1.0.5-enhanced"
+pipx install "git+https://github.com/mlundev/stockstui-enhanced.git@v1.0.5-enhanced"
 ```
 
 The package version and `stockstui --version` are `1.0.5`. This installs the
 enhanced fork explicitly from its release tag.
 
 To install without Git, download `stockstui-1.0.5-py3-none-any.whl` from the
-[release assets](https://github.com/8kgchymjf6-lgtm/stockstui-enhanced/releases/tag/v1.0.5-enhanced)
+[release assets](https://github.com/mlundev/stockstui-enhanced/releases/tag/v1.0.5-enhanced)
 along with the accompanying `SHA256SUMS.txt`. Check the wheel before installing from
 the directory containing both files:
 
@@ -136,7 +136,7 @@ shasum -a 256 -c SHA256SUMS.txt && pipx install ./stockstui-1.0.5-py3-none-any.w
 To replace an existing stocksTUI installation with this release:
 
 ```bash
-pipx install --force "git+https://github.com/8kgchymjf6-lgtm/stockstui-enhanced.git@v1.0.5-enhanced"
+pipx install --force "git+https://github.com/mlundev/stockstui-enhanced.git@v1.0.5-enhanced"
 ```
 
 Personal configuration is stored outside the package. Keep a backup and restart
@@ -230,7 +230,7 @@ Environment-key support applies to source builds that include this change.
 Want to try the bleeding-edge version or contribute?
 
 ```bash
-git clone https://github.com/8kgchymjf6-lgtm/stockstui-enhanced.git
+git clone https://github.com/mlundev/stockstui-enhanced.git
 cd stockstui-enhanced
 ./install.sh
 ```

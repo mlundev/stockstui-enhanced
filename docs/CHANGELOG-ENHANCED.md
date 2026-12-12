@@ -92,7 +92,7 @@ Maintenance release focused on quote integrity, safe watchlist storage, and reli
 - Main Textual application statement/branch coverage: **84.48%**.
 - **118 regression tests** passed against the installed 1.0.4 package.
 - Full-package mypy, critical Ruff, shell syntax and whitespace checks passed.
-- [GitHub CI](https://github.com/8kgchymjf6-lgtm/stockstui-enhanced/actions/runs/39138313029)
+- [GitHub CI](https://github.com/mlundev/stockstui-enhanced/actions/runs/39138313029)
   passed on Python **3.10, 3.11, 3.12, 3.13 and 3.14**, running the complete
   **924-test suite** with two opt-in live checks skipped and enforcing the
   coverage gate on every version.
@@ -188,7 +188,7 @@ the 87 added changelog lines):
 # Release verification
 
 - Full test suite: **712 total: 710 passed, 2 optional live checks skipped**.
-- [Historical release CI](https://github.com/8kgchymjf6-lgtm/stockstui-enhanced/actions/runs/30911627037)
+- [Historical release CI](https://github.com/mlundev/stockstui-enhanced/actions/runs/30911627037)
   passed critical Ruff, mypy and the test workflow on Python **3.10–3.14**.
 - That workflow did not run a Ruff formatting check, and its mutation command
   allowed failures. Those steps are not claimed as strict historical gates.
@@ -240,7 +240,7 @@ Maintenance release focused on missing numeric values, regression checks, and CI
 
 ## Release verification and scope
 
-- [Historical release CI](https://github.com/8kgchymjf6-lgtm/stockstui-enhanced/actions/runs/30760392719)
+- [Historical release CI](https://github.com/mlundev/stockstui-enhanced/actions/runs/30760392719)
   passed on Python **3.10, 3.11, 3.12, 3.13 and 3.14** for tagged commit
   `ee998685dbb26d326bd99d7eb70a0296e07888a3`.
 - The runtime change handles `None` explicitly for EPS, PE Ratio and Beta before

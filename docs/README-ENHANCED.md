@@ -7,8 +7,8 @@ interface stability fixes. Upstream history, attribution and licensing are retai
 
 ## Current release
 
-- Repository: [stockstui-enhanced](https://github.com/8kgchymjf6-lgtm/stockstui-enhanced)
-- Release: [v1.0.5-enhanced](https://github.com/8kgchymjf6-lgtm/stockstui-enhanced/releases/tag/v1.0.5-enhanced)
+- Repository: [stockstui-enhanced](https://github.com/mlundev/stockstui-enhanced)
+- Release: [v1.0.5-enhanced](https://github.com/mlundev/stockstui-enhanced/releases/tag/v1.0.5-enhanced)
 - Package version: **1.0.5**; upstream base: **v0.1.0-b14**.
 - Default branch: **main**.
 - License: [GNU GPL v3.0 or later](../LICENSE).

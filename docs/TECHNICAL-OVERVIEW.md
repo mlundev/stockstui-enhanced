@@ -3,7 +3,7 @@
 Updated: 2026-10-18. Package: **1.0.4**. Release: **v1.0.4-enhanced**.
 Upstream base: **v0.1.0-b14**. Default branch: **main**.
 
-The [enhanced repository](https://github.com/8kgchymjf6-lgtm/stockstui-enhanced)
+The [enhanced repository](https://github.com/mlundev/stockstui-enhanced)
 retains the upstream Textual architecture. Changes since the original enhanced
 edition cover providers, configuration, persistence, views, workers and tests.
 

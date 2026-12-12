@@ -74,7 +74,7 @@ external connectivity.
 
 ## Verified release baseline
 
-- [Release CI](https://github.com/8kgchymjf6-lgtm/stockstui-enhanced/actions/runs/46640262186)
+- [Release CI](https://github.com/mlundev/stockstui-enhanced/actions/runs/46640262186)
   passed on Linux with Python 3.10–3.14. The pinned Linux/Python 3.14 job
   reported **936 tests**, including two skipped opt-in live tests, and **92.28%**
   combined statement and branch coverage. The dependency audit passed.

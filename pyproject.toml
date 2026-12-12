@@ -68,8 +68,8 @@ exclude = ["venv", ".venv", "build", "dist"]
 
 
 [project.urls]
-"Homepage" = "https://github.com/8kgchymjf6-lgtm/stockstui-enhanced"
-"Bug Tracker" = "https://github.com/8kgchymjf6-lgtm/stockstui-enhanced/issues"
+"Homepage" = "https://github.com/mlundev/stockstui-enhanced"
+"Bug Tracker" = "https://github.com/mlundev/stockstui-enhanced/issues"
 
 [project.scripts]
 stockstui = "stockstui.main:main"

@@ -4,7 +4,7 @@ Updated: 2026-12-01. Current release: **v1.0.5-enhanced**, package **1.0.5**.
 
 ## Repository and branches
 
-The [enhanced repository](https://github.com/8kgchymjf6-lgtm/stockstui-enhanced)
+The [enhanced repository](https://github.com/mlundev/stockstui-enhanced)
 uses `main` as its default branch. `origin` points to this fork; `upstream` points
 to [andriy-git/stocksTUI](https://github.com/andriy-git/stocksTUI). The current
 upstream base is `v0.1.0-b14`.

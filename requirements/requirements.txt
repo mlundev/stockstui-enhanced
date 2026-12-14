@@ -41,7 +41,7 @@ pytz==2026.5
 requests==2.34.2
 rich==15.0.0
 ruff==0.17.6
-setuptools==84.1.0
+setuptools==84.2.1
 six==1.17.0
 sortedcontainers==2.4.0
 soupsieve==4.0

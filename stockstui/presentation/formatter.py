@@ -190,8 +190,8 @@ def format_price_data_for_table(
                 ),
                 "Market Cap": format_market_cap(item.get("market_cap")),
                 "Div Yield": (
-                    f"{dividend_percent:.1f}%"
-                    if dividend_percent is not None and dividend_percent > 0
+                    f"{dividend_percent:.2f}%"
+                    if dividend_percent is not None and dividend_percent >= 0
                     else "N/A"
                 ),
                 "EPS": f"{item['eps']:.2f}" if item.get("eps") is not None else "N/A",

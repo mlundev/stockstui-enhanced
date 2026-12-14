@@ -385,7 +385,7 @@ def _fetch_and_cache_slow_data(tickers: list[str], request_tokens=None):
                 expiries[exchange] = _calculate_info_expiry(exchange)
             metadata = {key: slow.get(key) for key in ("currency", "shortName", "longName", "quoteType")}
             metadata.update(exchange=exchange, hasPrePostMarketData=slow.get("hasPrePostMarketData", False))
-            shares = number_or_fast((slow.get("sharesOutstanding"), slow.get("floatShares")), "shares", positive=True)
+            shares = number_or_fast((slow.get("sharesOutstanding"),), "shares", positive=True, fallback=(slow.get("floatShares"),))
             regular = finite_number(slow.get("regularMarketPrice"))
             price = regular if regular is not None else number_or_fast((slow.get("currentPrice"),), "lastPrice")
             dividend = finite_number(slow.get("dividendYield"))

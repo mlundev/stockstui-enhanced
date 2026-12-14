@@ -374,29 +374,35 @@ def _fetch_and_cache_slow_data(tickers: list[str], request_tokens=None):
                 except Exception:
                     return default
 
+            def number_or_fast(values, name, *, positive=False, fallback=()):
+                value = _first_number(*values, positive=positive)
+                if value is not None:
+                    return value
+                return _first_number(fast_value(name), *fallback, positive=positive)
+
             exchange = slow.get("exchange", "NYSE")
             if exchange not in expiries:
                 expiries[exchange] = _calculate_info_expiry(exchange)
             metadata = {key: slow.get(key) for key in ("currency", "shortName", "longName", "quoteType")}
             metadata.update(exchange=exchange, hasPrePostMarketData=slow.get("hasPrePostMarketData", False))
-            shares = _first_number(fast_value("shares"), slow.get("sharesOutstanding"), slow.get("floatShares"), positive=True)
+            shares = number_or_fast((slow.get("sharesOutstanding"),), "shares", positive=True, fallback=(slow.get("floatShares"),))
             regular = finite_number(slow.get("regularMarketPrice"))
-            price = regular if regular is not None else _first_number(fast_value("lastPrice"), slow.get("currentPrice"))
+            price = regular if regular is not None else number_or_fast((slow.get("currentPrice"),), "lastPrice")
             dividend = finite_number(slow.get("dividendYield"))
             data = {
                 **quote_time_fields(slow.get("regularMarketTime") if regular is not None else None, "quote"),
-                "symbol": ticker, "currency": fast_value("currency") or slow.get("currency"),
+                "symbol": ticker, "currency": slow.get("currency") or fast_value("currency"),
                 "description": slow.get("longName") or ticker, "price": price,
-                "previous_close": _first_number(slow.get("regularMarketPreviousClose"), slow.get("previousClose"), fast_value("previousClose"), slow.get("open")),
-                "day_low": _first_number(fast_value("dayLow"), slow.get("regularMarketDayLow")),
-                "day_high": _first_number(fast_value("dayHigh"), slow.get("regularMarketDayHigh")),
-                "volume": _first_number(fast_value("lastVolume"), slow.get("volume")),
-                "open": _first_number(fast_value("open"), slow.get("open")),
+                "previous_close": number_or_fast((slow.get("regularMarketPreviousClose"), slow.get("previousClose")), "previousClose", fallback=(slow.get("open"),)),
+                "day_low": number_or_fast((slow.get("regularMarketDayLow"),), "dayLow"),
+                "day_high": number_or_fast((slow.get("regularMarketDayHigh"),), "dayHigh"),
+                "volume": number_or_fast((slow.get("volume"),), "lastVolume"),
+                "open": number_or_fast((slow.get("open"),), "open"),
                 "fifty_two_week_low": slow.get("fiftyTwoWeekLow"),
                 "fifty_two_week_high": slow.get("fiftyTwoWeekHigh"),
                 "pe_ratio": _first_number(slow.get("trailingPE"), slow.get("forwardPE")),
                 "shares": shares,
-                "market_cap": finite_number(shares * price) if shares is not None and price is not None else _first_number(fast_value("marketCap"), slow.get("marketCap")),
+                "market_cap": finite_number(shares * price) if shares is not None and price is not None else number_or_fast((slow.get("marketCap"),), "marketCap"),
                 "dividend_yield": dividend / 100 if dividend is not None else finite_number(slow.get("trailingAnnualDividendYield")),
                 "eps": _first_number(slow.get("trailingEps"), slow.get("forwardEps")),
                 "beta": _first_number(slow.get("beta"), slow.get("beta3Year")),

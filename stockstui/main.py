@@ -222,6 +222,7 @@ class StocksTUI(App):
         self._closing = False
         self._price_request_serial = 0
         self._current_price_worker: Worker | None = None
+        self._pending_price_request: tuple[list[str], bool, str, bool, int] | None = None
         self._history_request_serial = 0
         self._history_request_key: tuple[str, str, str] | None = None
         self._current_history_worker: Worker | None = None
@@ -454,6 +455,7 @@ class StocksTUI(App):
     def on_unmount(self) -> None:
         """Stop publishing results, save independent snapshots, and always close SQLite."""
         self._closing = True
+        self._pending_price_request = None
         for timer in (self.price_refresh_timer, self.market_status_timer):
             if timer:
                 timer.stop()
@@ -1377,20 +1379,40 @@ class StocksTUI(App):
         if self._closing:
             return None
         self._price_request_serial += 1
-        worker = self._fetch_prices(symbols, force, category, enable_pre_post_market,
-                                    request_id=self._price_request_serial)
+        request = (list(symbols), force, category, enable_pre_post_market, self._price_request_serial)
+        if self._current_price_worker is not None:
+            # Keep only the newest request; preserve a forced refresh for the same view.
+            pending = self._pending_price_request
+            if pending is not None and pending[0] == request[0] and pending[2:4] == request[2:4]:
+                request = (request[0], request[1] or pending[1], request[2], request[3], request[4])
+            self._pending_price_request = request
+            return self._current_price_worker
+        return self._start_price_request(request)
+
+    def _start_price_request(self, request):
+        worker = self._fetch_prices(*request)
         self._current_price_worker = worker
         return worker
 
     @on(Worker.StateChanged)
     def on_price_worker_state_changed(self, event: Worker.StateChanged):
-        if event.worker is self._current_price_worker and event.state in (WorkerState.CANCELLED, WorkerState.ERROR):
+        if event.worker is not self._current_price_worker or event.state not in (
+            WorkerState.SUCCESS, WorkerState.CANCELLED, WorkerState.ERROR
+        ):
+            return
+        self._current_price_worker = None
+        pending, self._pending_price_request = self._pending_price_request, None
+        if self._closing:
+            return
+        if pending is not None:
+            self._start_price_request(pending)
+        elif event.state in (WorkerState.CANCELLED, WorkerState.ERROR):
             try:
                 self.query_one("#price-table", DataTable).loading = False
             except NoMatches:
                 pass
 
-    @work(exclusive=True, thread=True, group="fetch_prices")
+    @work(thread=True, group="fetch_prices")
     def _fetch_prices(
         self,
         symbols: list[str],

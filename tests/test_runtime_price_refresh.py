@@ -60,3 +60,21 @@ class TestRuntimePriceRefresh(unittest.TestCase):
         ticker.fast_info.get.assert_not_called()
         publish.assert_called_once()
         assert publish.call_args.args[2]["previous_close"] == 149
+
+    def test_outstanding_shares_precede_float_fallback(self):
+        ticker = MagicMock()
+        ticker.info = {
+            "currency": "USD", "exchange": "NYSE", "regularMarketPrice": 150,
+            "regularMarketPreviousClose": 149, "regularMarketDayLow": 148,
+            "regularMarketDayHigh": 151, "volume": 1000, "open": 149,
+            "floatShares": 500000,
+        }
+        ticker.fast_info = {"shares": 1000000}
+        with patch.object(market_provider.yf, "Ticker", return_value=ticker), patch.object(
+            market_provider, "_publish_slow_price"
+        ) as publish, patch.object(market_provider, "_calculate_info_expiry", return_value=None):
+            market_provider._fetch_and_cache_slow_data(["RUNTIME_TEST"])
+        publish.assert_called_once()
+        data = publish.call_args.args[2]
+        assert data["shares"] == 1000000
+        assert data["market_cap"] == 150000000
